@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Social Media Survey</title>
+    <script src="js/survey-data.js"></script>
+    <script src="js/survey-manager.js"></script>
+</head>
+<body>
+    <div class="question">
+        <div class="home-screen">
+            <img class="home-green" src="https://i.ibb.co/KcYHxb88/Green-Background.png" alt="Background" />
+        </div>
+        <p class="title-text">Where did you first<br />heard about us ?</p>
+        <div class="subtitle-container">
+            <div class="subtitle-background"></div>
+            <p class="subtitle-text">We are curious to know !</p>
+        </div>
+        <div class="question-container">
+            <div class="instruction"></div>
+            <div class="instruction-text">Select all that apply.</div>
+        </div>
+        
+        
+        <div class="social-media-options">
+            <div class="social-option facebook">
+                <div class="checkbox"></div>
+                <div class="icon-container">
+                    <div class="icon-wrapper">
+                        <img src="https://i.ibb.co/JR47b4nq/Asset-1.png" alt="Facebook default" class="social-icon default" />
+                        <img src="https://i.ibb.co/q3yqS57P/Rectangle-5.png" alt="Facebook-Variant" class="social-icon variant" />
+                        
+                    </div>
+                    <span>Facebook</span>
+                </div>
+            </div>
+            
+            <div class="social-option instagram">
+                <div class="checkbox"></div>
+                <div class="icon-container">
+                    <div class="icon-wrapper">
+                        <img src="https://i.ibb.co/jZHvtf3Y/Asset-3.png" alt="Instagram" class="social-icon default" />
+                       <img src="https://i.ibb.co/cS3jNZjp/Instagram-Variant.png" alt="Instagram Variant" class="social-icon variant" />
+                    </div>
+                    <span>Instagram</span>
+                </div>
+            </div>
+            
+            <div class="social-option twitter">
+                <div class="checkbox"></div>
+                <div class="icon-container">
+                    <div class="icon-wrapper">
+                        <img src="https://i.ibb.co/j937TP3n/TWITTER-LOGO.jpg" alt="Twitter" class="social-icon default" /> 
+                        <img src="https://i.ibb.co/LDFmttcm/Twitter-X.png" alt="Twitter Selected" class="social-icon variant" />
+                    </div>
+                    <span>Twitter</span>
+                </div>
+            </div>
+            
+            <div class="social-option tiktok">
+                <div class="checkbox"></div>
+                <div class="icon-container">
+                    <div class="icon-wrapper">
+                        <img src="https://i.ibb.co/Xk7zP5kZ/tiktok-seeklogo.png" alt="tiktok-seeklogo" alt="TikTok" class="social-icon default" />
+                        <img src="source/tiktok-variant.png" alt="TikTok Selected" class="social-icon variant" />
+                    </div>
+                    <span>TikTok</span>
+                </div>
+            </div>
+        </div>
+
+        <img class="mao-with-phone" src="https://i.ibb.co/5WhNt9Jt/Mao-with-phone.png" alt="Mao-with-phone" alt="Mao with phone" />
+        
+        <div class="navigation-buttons">
+            <button class="button-previous">
+                <div class="rectangle"></div>
+                <div class="text-wrapper">Previous</div> 
+            </button>
+            
+            <button class="button-next" onclick="location.href='question-1.html'">
+                <div class="rectangle"></div>
+                <div class="text-wrapper">Next</div>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const socialOptions = document.querySelectorAll('.social-option');
+            
+            socialOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Prevent multiple clicks during animation
+                    if (this.classList.contains('animating')) return;
+                    
+                    this.classList.add('animating');
+                    this.classList.toggle('selected');
+                    
+                    // Add animation class for smooth transition
+                    const iconWrapper = this.querySelector('.icon-wrapper');
+                    iconWrapper.classList.add('flip');
+                    
+                    // Trigger icon pop animation
+                    const icon = this.querySelector('.social-icon');
+                    icon.style.animation = 'iconPop 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                    
+                    // Remove animation classes after transition
+                    setTimeout(() => {
+                        iconWrapper.classList.remove('flip');
+                        icon.style.animation = '';
+                        this.classList.remove('animating');
+                    }, 700);
+                });
+            });
+            
+            // Add hover effect
+            socialOptions.forEach(option => {
+                option.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.icon-wrapper');
+                    icon.style.transform = 'scale(1.05)';
+                });
+                
+                option.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.icon-wrapper');
+                    icon.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

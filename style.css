@@ -1,0 +1,579 @@
+.question {
+    position: relative;
+    width: 430px;
+    height: 932px;
+    background-color: #ffffff;
+    margin: 0 auto;
+}
+
+.home-screen {
+    display: flex;
+    width: 430px;
+    height: 922px;
+    align-items: center;
+    justify-content: space-around;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.home-green {
+    position: relative;
+    width: 430px;
+    height: 932px;
+    margin-bottom: -10px;
+}
+
+.title-text {
+    position: absolute;
+    top: 70px;
+    left: 59px;
+    width: 317px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Baloo Bhai", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 35px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+    z-index: 2;
+}
+
+.subtitle-container {
+    position: absolute;
+    top: 234px;
+    left: 31px;
+    width: 295px;
+    height: 52px;
+}
+
+.subtitle-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 293px;
+    height: 52px;
+    background-color: #ffffff;
+    border-radius: 50px;
+}
+
+.subtitle-text {
+    /* center the subtitle within the rounded background */
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Open Sans", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 20px;
+    text-align: center;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.question-container {
+    position: absolute;
+    top: 300px;
+    left: 94px;
+    width: 245px;
+    height: 52px;
+}
+
+.instruction {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 243px;
+    height: 52px;
+    background-color: #ffffff;
+    border-radius: 50px;
+}
+
+.instruction-text {
+    position: absolute;
+    top: 15px;
+    left: 17px;
+    width: 208px;
+    height: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Open Sans", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+/* --- FIXED VERSION --- */
+
+.social-media-options {
+    display: flex;
+    gap: 20px;
+    position: absolute;
+    top: 386px;
+    left: 35px;
+    width: 316px;
+    height: 405px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 20px;
+}
+
+.social-option {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    width: 150px;
+    height: 173px;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ICON WRAPPER */
+.icon-wrapper {
+    position: relative;
+    width: 60px;
+    height: 70px;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+}
+
+/* BOTH ICONS */
+.social-icon {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* DEFAULT ICON */
+.social-icon.default {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+}
+
+/* VARIANT ICON (HIDDEN INITIALLY) */
+.social-icon.variant {
+    opacity: 0;
+    transform: rotateY(180deg) scale(0.8);
+}
+
+/* WHEN SELECTED → SWITCH ICONS */
+.social-option.selected .social-icon.default {
+    opacity: 0;
+    transform: rotateY(0deg) scale(0.8);
+}
+
+.social-option.selected .social-icon.variant {
+    opacity: 1;
+    transform: rotateY(180deg) scale(1);
+}
+/* PLATFORM BACKGROUNDS (using PNG images) */
+.social-option.facebook.selected .icon-wrapper {
+    background-image: url('https://i.ibb.co/qLp2FtXq/Asset-11.png');
+    background-size: 60px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.social-option.instagram.selected .icon-wrapper {
+    background-image: url('https://i.ibb.co/mCzc7KDB/Asset-6.png');
+    background-size: 60px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.social-option.tiktok.selected .icon-wrapper {
+    background-image: url('https://i.ibb.co/6c1WP06J/Tiktok-Variant.png');
+    background-size: 60px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.social-option.twitter.selected .icon-wrapper {
+    background-image: url('https://i.ibb.co/LDFmttcm/Twitter-X.png');
+    background-size: 60px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* Make default logo fade out and variant fade in on selected */
+.social-icon.default { opacity: 1; transform: translateZ(0); }
+.social-option.selected .social-icon.default { opacity: 0; transform: scale(0.85); }
+
+.social-icon.variant { opacity: 0; filter: brightness(0) invert(1); /* assume variant is dark logo, invert to white */ }
+.social-option.selected .social-icon.variant { opacity: 1; }
+
+/* --- Bubble-style options (Product Quality) --- */
+.bubble-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.bubble-option .bubble {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #f0f0f0 0%, #e0e0e0 100%);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    transition: transform 0.24s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.2s;
+}
+.bubble-label {
+    font-family: "Open Sans", Helvetica;
+    font-weight: 700;
+    font-size: 14px;
+    color: #222;
+}
+.social-option.selected .bubble {
+    transform: translateY(-6px) scale(1.06);
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+}
+
+/* Comment area styles */
+.comment-area {
+    margin-top: 18px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 12px;
+}
+.comment-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 13px;
+}
+.comment-input {
+    width: 100%;
+    min-height: 84px;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: "Open Sans", Helvetica;
+    font-size: 13px;
+    resize: vertical;
+}
+
+/* Tweak variant sizing so it looks like centered white logo inside rounded square */
+.social-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.social-icon.default {
+    width: 60px;
+    height: 60px;
+}
+
+.social-icon.variant {
+    width: 60px;
+    height: 60px;
+}
+
+
+.social-option:hover {
+    transform: translateY(-5px);
+}
+
+.checkbox {
+    width: 19px;
+    height: 18px;
+    border: 1px solid #000000;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.social-option.selected .checkbox {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    animation: checkboxPop 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-container {
+    width: 103px;
+    height: 127px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+}
+
+@keyframes checkboxPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.social-option:hover .icon-container {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.icon-wrapper {
+    position: relative;
+    width: 60px;
+    height: 70px;
+    perspective: 1200px;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.icon-wrapper.flip {
+    transform: rotateY(180deg) scale(1.05);
+}
+
+.social-icon {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+}
+
+.social-icon.default {
+    transform: rotateY(0deg) scale(1);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-icon.variant {
+    transform: rotateY(180deg) scale(0.8);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+}
+
+.social-option.selected .social-icon.default {
+    opacity: 0;
+    transform: rotateY(0deg) scale(0.8);
+}
+
+.social-option.selected .social-icon.variant {
+    opacity: 1;
+    transform: rotateY(180deg) scale(1);
+}
+
+.social-option:hover .icon-container {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+@keyframes iconPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.icon-container span {
+    font-family: "Open Sans", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 12px;
+    text-align: center;
+}
+
+.mao-with-phone {
+    position: absolute;
+    top: 235px;
+    left: 290px;
+    width: 139px;
+    height: 100px;
+    object-fit: cover;
+    transform: rotate(71.956deg);
+    
+}
+
+.navigation-buttons {
+    position: absolute;
+    bottom: 51px;
+    left: 47px;
+    width: calc(100% - 94px);
+    display: flex;
+    justify-content: space-between;
+}
+
+.button-previous,
+.button-next {
+    all: unset;
+    box-sizing: border-box;
+    width: 92px;
+    height: 22px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.button-previous:hover,
+.button-next:hover {
+    transform: scale(1.05);
+}
+
+.rectangle {
+    position: absolute;
+    width: 102.17%;
+    height: 109.09%;
+    top: -4.55%;
+    left: 0;
+    border-radius: 20px;
+    border: 1px solid #ffffff;
+}
+
+.text-wrapper {
+    position: absolute;
+    width: 55.43%;
+    height: 72.73%;
+    top: 13.64%;
+    left: 22.83%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Open Sans", Helvetica;
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.mask-group {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Survey animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.fade-out {
+    animation: fadeOut 0.3s ease-in forwards;
+}
+
+/* Completion message styles */
+.completion-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.completion-message h1 {
+    font-family: "Baloo Bhai", Helvetica;
+    font-size: 2.5rem;
+    color: #4CAF50;
+    margin-bottom: 1rem;
+}
+
+.completion-message p {
+    font-family: "Open Sans", Helvetica;
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+.restart-button {
+    all: unset;
+    background: #4CAF50;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: "Open Sans", Helvetica;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.restart-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+/* Progress indicator */
+.progress-bar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.progress-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-dot.active {
+    background: #ffffff;
+    transform: scale(1.2);
+}
+
+
+

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="globals.css" />
+        <link rel="stylesheet" href="styleguide.css" />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="Question-1.style.css" />
+        <link rel="stylesheet" href="Question-4.style.css" />
+    </head>
+    <body>
+        <div class="question">
+            <div class="screen">
+                <button class="button-previous" onclick="location.href='question-3.html'">
+                    <div class="rectangle"></div>
+                    <div class="text-wrapper">Previous</div>
+                </button>
+                <button class="button-next" onclick="location.href='question-5.html'">
+                    <div class="rectangle"></div>
+                    <div class="div">Next</div>
+                </button>
+            </div>
+
+            <div class="progress-bar-4">
+                <div class="progress-bar-4-bg"></div>
+                <div class="progress-bar-4-fill"></div>
+            </div>
+
+            <div class="difficult-button">
+                <div class="rectangle-2"></div>
+                <div class="text-wrapper-2">Difficult</div>
+            </div>
+
+            <div class="neutral-button-q4">
+                <div class="rectangle-2"></div>
+                <div class="text-wrapper-3">Neutral</div>
+            </div>
+
+            <div class="easy-button">
+                <div class="rectangle-2"></div>
+                <div class="text-wrapper-4">Easy</div>
+            </div>
+
+            <img class="fresh-grocery-meat" src="https://i.ibb.co/Nd8pksrC/delivery-men-passing-a-grocery-bag-to-customer-the-delivery-man-wear-green-jersey-shot-only-on-che.png" alt="ux" />
+            <p class="question-text">How easy it is to find and order the items you need from our website or app ?</p>
+            
+            <div class="frame">
+                <textarea id="comment-input" class="comment-input" placeholder="Type here..."></textarea>
+            </div>
+
+            <div class="container">
+                <div class="question-number">Question 4</div>
+                <p class="instruction">For each feature pick one<br />that best capture your thoughts</p>
+            </div>
+
+            <div class="section-title">Website & App</div>
+            
+            <p class="p">
+                <span class="span">QUESTION :<br /></span>
+                <span class="text-wrapper-5"><br /></span>
+                <span class="text-wrapper-6">How easy it is to find and order the items you need from our website or app ?</span>
+            </p>
+        </div>
+
+        <script>
+            // Interactive single-select for UX buttons (Difficult, Neutral, Easy)
+            (function(){
+                const selectors = ['.difficult-button', '.neutral-button-q4', '.easy-button'];
+                const buttons = selectors.map(s => document.querySelector('.question ' + s)).filter(Boolean);
+
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        // remove selected from all
+                        buttons.forEach(b => b.classList.remove('selected'));
+                        // add to clicked
+                        btn.classList.add('selected');
+
+                        // determine selected value
+                        let val = 'neutral';
+                        if (btn.classList.contains('difficult-button')) val = 'difficult';
+                        if (btn.classList.contains('easy-button')) val = 'easy';
+
+                        // store value on the container for later retrieval
+                        const container = document.querySelector('.question');
+                        if (container) container.dataset.ux = val;
+
+                        // send selection to survey manager (if available)
+                        try {
+                            if (window.surveyManager && typeof window.surveyManager.saveAnswerForQuestionId === 'function') {
+                                window.surveyManager.saveAnswerForQuestionId(4, { selected: [val], comment: '' });
+                            }
+                        } catch (err) {
+                            // ignore
+                        }
+
+                        // Show small confirmation animation badge + sound & vibration
+                        showConfirmationBadge(btn);
+                        playConfirmationSound();
+                        triggerVibration();
+                    });
+
+                    // keyboard accessibility: Enter / Space
+                    btn.setAttribute('tabindex', '0');
+                    btn.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            btn.click();
+                        }
+                    });
+                });
+
+                function showConfirmationBadge(targetBtn) {
+                    // Remove any existing badge
+                    const existing = targetBtn.querySelector('.confirm-badge');
+                    if (existing) existing.remove();
+
+                    const badge = document.createElement('div');
+                    badge.className = 'confirm-badge';
+                    badge.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17L4 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                    targetBtn.appendChild(badge);
+
+                    // animate (CSS handles the entrance); remove after 900ms
+                    setTimeout(() => {
+                        badge.classList.add('hide');
+                        setTimeout(() => badge.remove(), 350);
+                    }, 900);
+                }
+            })();
+
+            // Audio context for confirmation sound
+            let audioContext = null;
+            function initAudioContext() {
+                if (!audioContext && typeof window.AudioContext !== 'undefined') {
+                    audioContext = new window.AudioContext();
+                }
+            }
+
+            // Play a short confirmation beep/chirp
+            function playConfirmationSound() {
+                try {
+                    initAudioContext();
+                    if (!audioContext) return;
+
+                    const now = audioContext.currentTime;
+                    const duration = 0.15;
+                    const frequency = 750; // Hz
+
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(frequency, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + duration * 0.5);
+
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.3, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (err) {
+                    // Audio API not available, continue silently
+                }
+            }
+
+            // Trigger a haptic vibration (if supported)
+            function triggerVibration() {
+                try {
+                    if (navigator.vibrate) {
+                        navigator.vibrate([15, 8, 15]);
+                    }
+                } catch (err) {
+                    // Vibration API not available, continue silently
+                }
+            }
+
+            // Make comment input typable and store to log + surveyManager
+            (function(){
+                const qId = 4; // question id for this page
+                const textarea = document.getElementById('comment-input');
+
+                function saveComment(text) {
+                    // persist to localStorage under `survey_comments`
+                    try {
+                        const key = 'survey_comments';
+                        const raw = localStorage.getItem(key);
+                        const map = raw ? JSON.parse(raw) : {};
+                        map[qId] = String(text || '');
+                        localStorage.setItem(key, JSON.stringify(map));
+                        console.log('Saved comment for Q' + qId + ':', map[qId]);
+                    } catch (err) {
+                        console.warn('Could not save comment to localStorage', err);
+                    }
+
+                    // also inform surveyManager if available
+                    try {
+                        if (window.surveyManager && typeof window.surveyManager.saveAnswerForQuestionId === 'function') {
+                            window.surveyManager.saveAnswerForQuestionId(qId, { selected: [], comment: String(text || '') });
+                        }
+                    } catch (err) {
+                        // ignore
+                    }
+                }
+
+                if (textarea) {
+                    // save on input (live) and on blur (final)
+                    textarea.addEventListener('input', (e) => saveComment(e.target.value));
+                    textarea.addEventListener('blur', (e) => saveComment(e.target.value));
+
+                    // also save when navigating via buttons
+                    const next = document.querySelector('.button-next');
+                    const prev = document.querySelector('.button-previous');
+                    if (next) next.addEventListener('click', () => saveComment(textarea.value.trim()));
+                    if (prev) prev.addEventListener('click', () => saveComment(textarea.value.trim()));
+                }
+            })();
+        </script>
+    </body>
+</html>

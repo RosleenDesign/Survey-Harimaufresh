@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="globals.css" />
+        <link rel="stylesheet" href="styleguide.css" />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="Question-1.style.css" />
+        <link rel="stylesheet" href="Question-2.style.css" />
+    </head>
+    <body>
+        <div class="question">
+            <div class="screen">
+                <button class="button-previous" onclick="location.href='question-1.html'">
+                    <div class="rectangle"></div>
+                    <div class="text-wrapper">Previous</div>
+                </button>
+                <button class="button-next" onclick="location.href='question-3.html'">
+                    <div class="rectangle"></div>
+                    <div class="div">Next</div>
+                </button>
+            </div>
+
+            <div class="progress-bar-2">
+                <div class="progress-bar-2-bg"></div>
+                <div class="progress-bar-2-fill"></div>
+            </div>
+
+            <div class="frequently-button">
+                <div class="rectangle-2"></div>
+                <div class="text-wrapper-2">Frequently</div>
+            </div>
+
+            <div class="occasionally-button">
+                <div class="rectangle-2"></div>
+                <div class="text-wrapper-3">Occasionally</div>
+            </div>
+
+            <div class="rarely-button">
+                <div class="rectangle-2"></div>
+                <div class="text-wrapper-4">Rarely</div>
+            </div>
+
+            <img class="fresh-grocery-meat" src="https://i.ibb.co/03mZd6R/meat-cut-into-cubes-steak-cut-slices-and-stew.png" alt="meat products" />
+            <p class="question-text">If yes, what was the issue and how could we improve?</p>
+            
+            <div class="frame">
+                <textarea id="comment-input" class="comment-input" placeholder="Type here..."></textarea>
+            </div>
+
+            <div class="container">
+                <div class="question-number">Question 2</div>
+                <p class="instruction">For each feature pick one<br />that best capture your thoughts</p>
+            </div>
+
+            <div class="section-title">Order Accuracy</div>
+            
+            <p class="p">
+                <span class="span">QUESTION :<br /></span>
+                <span class="text-wrapper-5"><br /></span>
+                <span class="text-wrapper-6">Have you received the wrong item, incorrect quantity or incorrect cut / portion for ( meat / produce ) ?</span>
+            </p>
+        </div>
+
+        <script>
+            // Interactive single-select for frequency buttons (Frequently, Occasionally, Rarely)
+            (function(){
+                const selectors = ['.frequently-button', '.occasionally-button', '.rarely-button'];
+                const buttons = selectors.map(s => document.querySelector('.question ' + s)).filter(Boolean);
+
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        // remove selected from all
+                        buttons.forEach(b => b.classList.remove('selected'));
+                        // add to clicked
+                        btn.classList.add('selected');
+
+                        // determine selected value
+                        let val = 'occasionally';
+                        if (btn.classList.contains('frequently-button')) val = 'frequently';
+                        if (btn.classList.contains('rarely-button')) val = 'rarely';
+
+                        // store value on the container for later retrieval
+                        const container = document.querySelector('.question');
+                        if (container) container.dataset.frequency = val;
+
+                        // send selection to survey manager (if available)
+                        try {
+                            if (window.surveyManager && typeof window.surveyManager.saveAnswerForQuestionId === 'function') {
+                                window.surveyManager.saveAnswerForQuestionId(2, { selected: [val], comment: '' });
+                            }
+                        } catch (err) {
+                            // ignore
+                        }
+
+                        // Show small confirmation animation badge + sound & vibration
+                        showConfirmationBadge(btn);
+                        playConfirmationSound();
+                        triggerVibration();
+                    });
+
+                    // keyboard accessibility: Enter / Space
+                    btn.setAttribute('tabindex', '0');
+                    btn.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            btn.click();
+                        }
+                    });
+                });
+
+                function showConfirmationBadge(targetBtn) {
+                    const existing = targetBtn.querySelector('.confirm-badge');
+                    if (existing) existing.remove();
+
+                    const badge = document.createElement('div');
+                    badge.className = 'confirm-badge';
+                    badge.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17L4 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                    targetBtn.appendChild(badge);
+
+                    setTimeout(() => {
+                        badge.classList.add('hide');
+                        setTimeout(() => badge.remove(), 350);
+                    }, 900);
+                }
+            })();
+
+            // Audio context for confirmation sound
+            let audioContext = null;
+            function initAudioContext() {
+                if (!audioContext && typeof window.AudioContext !== 'undefined') {
+                    audioContext = new window.AudioContext();
+                }
+            }
+
+            function playConfirmationSound() {
+                try {
+                    initAudioContext();
+                    if (!audioContext) return;
+
+                    const now = audioContext.currentTime;
+                    const duration = 0.15;
+                    const frequency = 750;
+
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(frequency, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + duration * 0.5);
+
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.3, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (err) {
+                    // Audio API not available
+                }
+            }
+
+            function triggerVibration() {
+                try {
+                    if (navigator.vibrate) {
+                        navigator.vibrate([15, 8, 15]);
+                    }
+                } catch (err) {
+                    // Vibration API not available
+                }
+            }
+
+            // Make comment input typable and store to log + surveyManager
+            (function(){
+                const qId = 2;
+                const textarea = document.getElementById('comment-input');
+
+                function saveComment(text) {
+                    try {
+                        const key = 'survey_comments';
+                        const raw = localStorage.getItem(key);
+                        const map = raw ? JSON.parse(raw) : {};
+                        map[qId] = String(text || '');
+                        localStorage.setItem(key, JSON.stringify(map));
+                        console.log('Saved comment for Q' + qId + ':', map[qId]);
+                    } catch (err) {
+                        console.warn('Could not save comment to localStorage', err);
+                    }
+
+                    try {
+                        if (window.surveyManager && typeof window.surveyManager.saveAnswerForQuestionId === 'function') {
+                            window.surveyManager.saveAnswerForQuestionId(qId, { selected: [], comment: String(text || '') });
+                        }
+                    } catch (err) {
+                        // ignore
+                    }
+                }
+
+                if (textarea) {
+                    textarea.addEventListener('input', (e) => saveComment(e.target.value));
+                    textarea.addEventListener('blur', (e) => saveComment(e.target.value));
+
+                    const next = document.querySelector('.button-next');
+                    const prev = document.querySelector('.button-previous');
+                    if (next) next.addEventListener('click', () => saveComment(textarea.value.trim()));
+                    if (prev) prev.addEventListener('click', () => saveComment(textarea.value.trim()));
+                }
+            })();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="globals.css" />
+  <link rel="stylesheet" href="styleguide.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="Question-results.style.css" />
+</head>
+<body>
+  <div class="results-page">
+    <div class="progress-top"></div>
+    <h1 class="thanks">Thank You !</h1>
+    <p class="sub">We appreciate your time</p>
+
+    <h2 class="rate-title">How would you rate us ?</h2>
+
+    <div class="final-stars" role="radiogroup" aria-label="Final rating">
+      <svg class="res-star" data-index="1" role="radio" aria-checked="false" tabindex="0" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 19.897 4.665 24 6 15.595 0 9.748l8.332-1.73z"/></svg>
+      <svg class="res-star" data-index="2" role="radio" aria-checked="false" tabindex="0" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 19.897 4.665 24 6 15.595 0 9.748l8.332-1.73z"/></svg>
+      <svg class="res-star" data-index="3" role="radio" aria-checked="false" tabindex="0" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 19.897 4.665 24 6 15.595 0 9.748l8.332-1.73z"/></svg>
+      <svg class="res-star" data-index="4" role="radio" aria-checked="false" tabindex="0" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 19.897 4.665 24 6 15.595 0 9.748l8.332-1.73z"/></svg>
+      <svg class="res-star" data-index="5" role="radio" aria-checked="false" tabindex="0" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431L24 9.748l-6 5.847L19.335 24 12 19.897 4.665 24 6 15.595 0 9.748l8.332-1.73z"/></svg>
+    </div>
+
+    <img class="mascot" src="https://i.ibb.co/zWLQQknM/Mao-with-5-star.png" alt="mascot" />
+
+    <div class="brand">HarimauMart</div>
+
+    <p class="contact-info">6012 917 8821 | www.harimaufresh.com</p>
+
+    <div class="socials">
+      <p class="social-text">Follow our social media for more info</p>
+      <div class="social-icons">
+          <a class="social-link" href="https://www.facebook.com/harimau.mart/" title="Facebook" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ibb.co/pvRGscfw/SOCIAL-MEDIA-02.png" alt="facebook" />
+          </a>
+          <a class="social-link" href="https://www.instagram.com/harimaufresh/" title="Instagram" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ibb.co/hnH5Fs3/SOCIAL-MEDIA-04.png" alt="instagram" />
+          </a>
+          <a class="social-link" href="https://www.tiktok.com/@harimaumart" title="TikTok" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ibb.co/T3nNLCs/SOCIAL-MEDIA-03.png" alt="tiktok" />
+          </a>
+          <a class="social-link" href="https://wa.me/60129178821" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.ibb.co/JFwWqLZh/SOCIAL-MEDIA-01.png" alt="whatsapp" />
+          </a>
+      </div>   
+            <div class="controls">
+      <button class="button-previous" onclick="location.href='question-5.html'">Previous</button>
+      <button id="submit-btn" class="button-submit">Submit</button>
+    </div>
+    </div>
+
+  </div>
+
+<script>
+(function(){
+  // Load Q6 rating from localStorage (survey_answers) or fallback
+  let rating = 5; // default fully satisfied
+  try {
+    const raw = localStorage.getItem('survey_answers') || localStorage.getItem('survey_answers');
+    const map = raw ? JSON.parse(raw) : {};
+    if (map && map[6] && Array.isArray(map[6].selected) && map[6].selected[0]) {
+      rating = Number(map[6].selected[0]);
+    }
+  } catch (err) { /* ignore */ }
+
+  const stars = Array.from(document.querySelectorAll('.res-star'));
+  stars.forEach(s => {
+    const idx = Number(s.dataset.index);
+    if (idx <= rating) s.classList.add('filled');
+  });
+
+  // Make stars interactive: hover preview, click to set rating, keyboard support
+  (function(){
+    let current = rating;
+    const container = document.querySelector('.final-stars');
+
+    function updateVisuals(r) {
+      stars.forEach(s => {
+        const idx = Number(s.dataset.index);
+        s.classList.toggle('filled', idx <= r);
+        s.setAttribute('aria-checked', idx === r ? 'true' : 'false');
+      });
+    }
+
+    function saveRating(r) {
+      try {
+        // maintain same shape as question answers
+        const key = 'survey_answers';
+        const raw = localStorage.getItem(key);
+        const map = raw ? JSON.parse(raw) : {};
+        map[6] = map[6] || {};
+        map[6].selected = [String(r)];
+        localStorage.setItem(key, JSON.stringify(map));
+      } catch (err) { console.warn('Save rating failed', err); }
+
+      try {
+        if (window.surveyManager && typeof window.surveyManager.saveAnswerForQuestionId === 'function') {
+          window.surveyManager.saveAnswerForQuestionId(6, { selected: [String(r)] });
+        }
+      } catch (err) { console.warn('surveyManager save failed', err); }
+    }
+
+    // mouse handlers
+    stars.forEach(s => {
+      s.addEventListener('mouseenter', () => {
+        const idx = Number(s.dataset.index);
+        stars.forEach(st => st.classList.toggle('preview', Number(st.dataset.index) <= idx));
+      });
+      s.addEventListener('mouseleave', () => {
+        stars.forEach(st => st.classList.remove('preview'));
+      });
+
+      s.addEventListener('click', () => {
+        const idx = Number(s.dataset.index);
+        current = idx;
+        updateVisuals(current);
+        saveRating(current);
+      });
+
+      s.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          s.click();
+        }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const next = Math.min(5, current + 1);
+          current = next;
+          updateVisuals(current);
+          saveRating(current);
+          const star = stars.find(x => Number(x.dataset.index) === current);
+          if (star) star.focus();
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const prev = Math.max(1, current - 1);
+          current = prev;
+          updateVisuals(current);
+          saveRating(current);
+          const star = stars.find(x => Number(x.dataset.index) === current);
+          if (star) star.focus();
+        }
+      });
+    });
+
+    // restore initial
+    updateVisuals(current);
+  })();
+
+  // Submit handler: aggregate saved answers and either POST or save flag
+  document.getElementById('submit-btn').addEventListener('click', async () => {
+    const payload = {};
+    try {
+      const answersRaw = localStorage.getItem('survey_answers') || '{}';
+      const commentsRaw = localStorage.getItem('survey_comments') || '{}';
+      const answers = answersRaw ? JSON.parse(answersRaw) : {};
+      const comments = commentsRaw ? JSON.parse(commentsRaw) : {};
+      // merge
+      for (const k of Object.keys(answers)) payload[k] = answers[k];
+      for (const k of Object.keys(comments)) payload[k] = payload[k] || {};
+      for (const k of Object.keys(comments)) payload[k].comment = comments[k];
+    } catch (err) {
+      console.warn('Could not build payload', err);
+    }
+
+    // try calling surveyManager.submit if available
+    try {
+      if (window.surveyManager && typeof window.surveyManager.submitAllAnswers === 'function') {
+        await window.surveyManager.submitAllAnswers(payload);
+      }
+    } catch (err) {
+      console.warn('surveyManager.submitAllAnswers failed', err);
+    }
+
+    // fallback: save a submitted flag and the payload
+    try {
+      localStorage.setItem('survey_submitted', JSON.stringify({ payload, submittedAt: Date.now() }));
+      // clear working keys
+      localStorage.removeItem('survey_answers');
+      localStorage.removeItem('survey_comments');
+    } catch (err) {}
+
+    // show simple confirmation, then disable
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitted ✓';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="globals.css" />
+        <link rel="stylesheet" href="styleguide.css" />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="Question-1.style.css" />
+    </head>
+    <body>
+        <div class="question">
+            <div class="screen">
+                
+                <button class="button-previous" onclick="location.href='index.html'">
+                    <div class="rectangle"></div>
+                    <div class="text-wrapper">Previous</div>
+                    
+                </button>
+                <button class="button-next" onclick="location.href='question-2.html'">
+                    <div class="rectangle"></div>
+                    <div class="div">Next</div>
+                    
+                </button>
+            </div>
+            <div class="progress-bar-1">
+                <div class="progress-bar-1-bg"></div>
+                <div class="progress-bar-1-fill"></div>
+            </div>
+            <div class="neutral-button">
+                <div class="rectangle-2"></div>
+                <div class="text-wrapper-2">Neutral</div>
+                
+            </div>
+            <div class="unsatisfied-button">
+                <div class="rectangle-2"></div>
+                <div class="text-wrapper-3">Unsatisfied</div>
+                
+            </div>
+            <img class="fresh-grocery-meat" src="https://i.ibb.co/b5nddrvN/fresh-grocery-meat-vegetables-dairies-fruits.png" />
+            <p class="question-text">Please share if any product did not meet your expectations.</p>
+            
+            <div class="frame">
+                <textarea id="comment-input" class="comment-input" placeholder="Type here..."></textarea>
+            </div>
+            <div class="satisfied-button">
+                <div class="rectangle-3"></div>
+                <div class="text-wrapper-4">Satisfied</div>
+                
+            </div>
+            <div class="container">
+                <div class="question-number">Question 1</div>
+                <p class="instruction">For each feature pick one<br />that best capture your thoughts</p>
+            </div>
+            <div class="section-title">Product Quality</div>
+            <p class="p">
+                <span class="span">QUESTION :<br /></span>
+                <span class="text-wrapper-5"><br /></span>
+                <span class="text-wrapper-6"
+                    >How satisfied are you with the freshness and overall quality of the product ( especially meat, vegetables,
+                    fruits ) you’ve received?</span
+                >
+            </p>
+        </div>
+        <script>
+            // Audio context for confirmation sound
+            let audioContext = null;
+            function initAudioContext() {
+                if (!audioContext && typeof window.AudioContext !== 'undefined') {
+                    audioContext = new window.AudioContext();
+                }
+            }
+
+            // Play a short confirmation beep/chirp
+            function playConfirmationSound() {
+                try {
+                    initAudioContext();
+                    if (!audioContext) return;
+
+                    const now = audioContext.currentTime;
+                    const duration = 0.15;
+                    const frequency = 750; // Hz
+
+                    // Create oscillator for the beep
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(frequency, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + duration * 0.5); // pitch rise
+
+                    // Fade in quickly, fade out smoothly
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.3, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (err) {
+                    // Audio API not available, continue silently
+                }
+            }
+
+            // Trigger a haptic vibration (if supported)
+            function triggerVibration() {
+                try {
+                    if (navigator.vibrate) {
+                        // Pattern: [vibrate, pause, vibrate]
+                        navigator.vibrate([15, 8, 15]);
+                    }
+                } catch (err) {
+                    // Vibration API not available, continue silently
+                }
+            }
+
+            // Interactive single-select for satisfaction buttons
+            (function(){
+                const selectors = ['.satisfied-button', '.neutral-button', '.unsatisfied-button'];
+                const buttons = selectors.map(s => document.querySelector('.question ' + s)).filter(Boolean);
+
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        // remove selected from all
+                        buttons.forEach(b => b.classList.remove('selected'));
+                        // add to clicked
+                        btn.classList.add('selected');
+
+                        // determine selected value
+                        let val = 'neutral';
+                        if (btn.classList.contains('satisfied-button')) val = 'satisfied';
+                        if (btn.classList.contains('unsatisfied-button')) val = 'unsatisfied';
+
+                        // store value on the container for later retrieval
+                        const container = document.querySelector('.question');
+                        if (container) container.dataset.satisfaction = val;
+
+                        // send selection to survey manager (if available)
+                        try {
+                            if (window.surveyManager && typeof window.surveyManager.saveAnswerForQuestionId === 'function') {
+                                // question id for this page is 1 (Question 1)
+                                window.surveyManager.saveAnswerForQuestionId(1, { selected: [val], comment: '' });
+                            }
+                        } catch (err) {
+                            // ignore
+                        }
+
+                        // Show small confirmation animation badge + sound & vibration
+                        showConfirmationBadge(btn);
+                        playConfirmationSound();
+                        triggerVibration();
+                    });
+
+                    // keyboard accessibility: Enter / Space
+                    btn.setAttribute('tabindex', '0');
+                    btn.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            btn.click();
+                        }
+                    });
+                });
+
+                function showConfirmationBadge(targetBtn) {
+                    // Remove any existing badge
+                    const existing = targetBtn.querySelector('.confirm-badge');
+                    if (existing) existing.remove();
+
+                    const badge = document.createElement('div');
+                    badge.className = 'confirm-badge';
+                    badge.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17L4 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                    targetBtn.appendChild(badge);
+
+                    // animate (CSS handles the entrance); remove after 900ms
+                    setTimeout(() => {
+                        badge.classList.add('hide');
+                        setTimeout(() => badge.remove(), 350);
+                    }, 900);
+                }
+            })();
+
+            // Make comment input typable and store to log + surveyManager
+            (function(){
+                const qId = 1; // question id for this page
+                const textarea = document.getElementById('comment-input');
+
+                function saveComment(text) {
+                    // persist to localStorage under `survey_comments`
+                    try {
+                        const key = 'survey_comments';
+                        const raw = localStorage.getItem(key);
+                        const map = raw ? JSON.parse(raw) : {};
+                        map[qId] = String(text || '');
+                        localStorage.setItem(key, JSON.stringify(map));
+                        console.log('Saved comment for Q' + qId + ':', map[qId]);
+                    } catch (err) {
+                        console.warn('Could not save comment to localStorage', err);
+                    }
+
+                    // also inform surveyManager if available
+                    try {
+                        if (window.surveyManager && typeof window.surveyManager.saveAnswerForQuestionId === 'function') {
+                            window.surveyManager.saveAnswerForQuestionId(qId, { selected: [], comment: String(text || '') });
+                        }
+                    } catch (err) {
+                        // ignore
+                    }
+                }
+
+                if (textarea) {
+                    // save on input (live) and on blur (final)
+                    textarea.addEventListener('input', (e) => saveComment(e.target.value));
+                    textarea.addEventListener('blur', (e) => saveComment(e.target.value));
+
+                    // also save when navigating via buttons
+                    const next = document.querySelector('.button-next');
+                    const prev = document.querySelector('.button-previous');
+                    if (next) next.addEventListener('click', () => saveComment(textarea.value.trim()));
+                    if (prev) prev.addEventListener('click', () => saveComment(textarea.value.trim()));
+                }
+            })();
+        </script>
+    </body>
+</html>

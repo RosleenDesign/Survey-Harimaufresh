@@ -1,0 +1,88 @@
+/* Question 5 specific styles - Customer Service (Poor / Fair / Excellent) */
+
+.question .poor-button,
+.question .fair-button,
+.question .excellent-button {
+    position: absolute;
+    width: 92px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.2,0.9,0.2,1), 
+                box-shadow 180ms ease, 
+                opacity 180ms ease;
+}
+
+.question .poor-button { top: 502px; left: 47px; }
+.question .fair-button { top: 502px; left: 169px; }
+.question .excellent-button { top: 502px; left: 291px; }
+
+.question .poor-button .rectangle-2,
+.question .fair-button .rectangle-2,
+.question .excellent-button .rectangle-2 {
+    height: 105.13%;
+    top: -2.56%;
+    position: absolute;
+    width: 102.17%;
+    left: 0;
+    border-radius: 20px;
+    border: 1px solid #ffffff;
+}
+
+.question .poor-button .text-wrapper-2,
+.question .fair-button .text-wrapper-3,
+.question .excellent-button .text-wrapper-4 {
+    position: absolute;
+    width: 100%;
+    height: 41.03%;
+    top: 29.02%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Baloo Bhai-Regular", Helvetica;
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.question .poor-button:hover,
+.question .fair-button:hover,
+.question .excellent-button:hover {
+    transform: translateY(-4px) scale(1.02);
+    opacity: 0.98;
+}
+
+.question .poor-button:active,
+.question .fair-button:active,
+.question .excellent-button:active {
+    transform: translateY(-2px) scale(0.995);
+}
+
+.question .poor-button.selected,
+.question .fair-button.selected,
+.question .excellent-button.selected { box-shadow: 0 8px 20px rgba(0,0,0,0.18); transform: translateY(-3px) scale(1.01); }
+
+.question .poor-button::after,
+.question .fair-button::after,
+.question .excellent-button::after { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 8px; border-radius: 6px; background: transparent; transition: background-color 180ms ease; }
+
+.question .poor-button.selected::after { background: #FF4D4F; }
+.question .fair-button.selected::after { background: #F0B429; }
+.question .excellent-button.selected::after { background: #35C07A; }
+
+/* Confirmation badge styling (reuse pattern) */
+.question .confirm-badge { position: absolute; right: 12px; top: 50%; transform: translateY(-50%) scale(0.85); width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; color: #fff; opacity: 0; transition: transform 220ms cubic-bezier(0.2,0.9,0.2,1), opacity 220ms ease; z-index: 12; }
+.question .confirm-badge svg { display: block; }
+.question .confirm-badge:not(.hide) { opacity: 1; transform: translateY(-50%) scale(1); }
+.question .confirm-badge.hide { opacity: 0; transform: translateY(-50%) scale(0.6); }
+
+/* Progress bar for Question 5 */
+.question .progress-bar-5 { top: 64px; left: 35px; position: absolute; width: 354px; height: 9px; }
+.question .progress-bar-5-bg { top: 0; left: 0; background-color: #d9d9d9; border-radius: 50px; opacity: 0.5; position: absolute; width: 354px; height: 9px; }
+.question .progress-bar-5-fill { position: absolute; top: 0; left: 240px; width: 118px; height: 9px; background-color: #636161; border-radius: 50px; }
